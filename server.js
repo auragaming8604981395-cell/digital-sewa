@@ -16,7 +16,7 @@ const os = require('os');
 const { execFile } = require('child_process');
 const { PDFDocument } = require('pdf-lib');
 
-const env = process.env;
+const env = process.env.example.example;
 for (const k of ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'RAZORPAY_WEBHOOK_SECRET', 'ADMIN_PATH', 'ADMIN_PASSWORD', 'SESSION_SECRET']) {
   if (!env[k]) { console.error('Missing ' + k + ' in .env'); process.exit(1); }
 }
