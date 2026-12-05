@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Orders</title><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"></head>
+<body><div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="wrap">
+<section id="login" class="card glass noprint" hidden><h2>Shop login</h2>
+<input class="f" id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+<div class="row"><button class="btn" id="go">Log in</button></div><p id="lmsg" class="hint" role="status"></p></section>
+<section id="app" hidden>
+<div class="card glass noprint"><div class="row" style="margin:0 0 10px"><h2 style="flex:1;margin:0">Orders</h2><button class="btn alt" id="reload">Refresh</button><button class="btn alt" id="out">Log out</button></div>
+<div style="overflow-x:auto"><table class="list" id="tbl"></table></div></div>
+<div id="view" hidden><div class="card glass noprint"><strong id="vt"></strong>
+<div class="row"><button class="btn" id="prn">Print</button><button class="btn alt" id="done">Mark as printed</button><button class="btn alt" id="close">Close</button></div></div>
+<div class="paper" id="vdoc"></div></div>
+</section></div>
+<script src="admin.js"></script></body></html>

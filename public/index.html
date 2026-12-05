@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Desk</title><script src="theme.js"></script><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="wrap">
+<nav class="nav glass noprint" aria-label="Main"><span class="brand" id="shop">Print Desk</span><button class="theme" id="theme" type="button">Theme: Auto</button></nav>
+
+<header class="hero noprint" id="hero"><h1>Upload it, fix it, print it.</h1>
+<p class="lead">Send any document, make your changes in the browser, pay securely and get a clean print.</p>
+<ul class="chips" aria-label="Supported files"><li>Word</li><li>PDF</li><li>PowerPoint</li><li>Excel</li><li>Images</li><li>Text</li></ul></header>
+
+<ol class="steps glass noprint" id="steps"><li>Upload</li><li>Review</li><li>Pay</li><li>Print</li></ol>
+
+<section id="s0" class="card glass noprint"><h2>Send your document</h2><p class="hint" id="types">Word, PDF, PowerPoint, Excel, images, text and more. Up to 25 MB.</p>
+<label class="drop" id="dz"><input type="file" id="file"><strong>Choose a file</strong><br><span class="hint">or drop it here</span></label>
+<p id="msg" class="hint" role="status"></p><div class="row"><button class="btn alt" id="blank">Start with a blank page</button></div></section>
+
+<section id="s1" class="card glass noprint" hidden>
+<div id="editPane"><h2>Edit your document</h2><p class="hint">Change anything. The price updates as you type.</p>
+<div class="tools"><button class="tool" data-c="bold" aria-label="Bold"><b>B</b></button><button class="tool" data-c="italic" aria-label="Italic"><i>I</i></button><button class="tool" data-c="underline" aria-label="Underline"><u>U</u></button><button class="tool" data-c="hiliteColor" aria-label="Highlight">Mark</button><button class="tool" data-c="insertUnorderedList" aria-label="Bullet list">• List</button><button class="tool" data-c="undo" aria-label="Undo">Undo</button></div>
+<div class="paper" id="paper" contenteditable="true" aria-label="Document editor"></div>
+<div class="meta"><span id="wc"></span><span id="pg"></span><span id="pr"></span></div></div>
+<div id="filePane" hidden><h2>Check your file</h2><p class="hint">This file is printed exactly as you sent it, so there is no editing fee.</p>
+<div class="paper media" id="fpre"></div><div class="meta"><span id="fmeta"></span></div></div>
+<div class="row"><button class="btn alt" id="back">Change file</button><button class="btn" id="next">Continue to payment</button></div></section>
+
+<section id="s2" class="card glass noprint" hidden><h2>Pay</h2><table class="bill" id="bill"></table>
+<input class="f" id="nm" placeholder="Your name" autocomplete="name" aria-label="Your name">
+<input class="f" id="ph" placeholder="Phone number" inputmode="tel" autocomplete="tel" aria-label="Phone number">
+<div class="row"><button class="btn alt" id="back2">Back</button><button class="btn" id="pay">Pay with UPI, card or net banking</button></div>
+<p id="paymsg" class="hint" role="status"></p></section>
+
+<section id="s3" hidden><div class="card glass noprint"><h2 class="ok">Payment received</h2><p class="hint">Print your document now. This page remembers your order on this device.</p>
+<div class="row"><button class="btn" id="print">Print document</button><button class="btn alt" id="again">New order</button></div></div>
+<div class="paper" id="doc"></div></section>
+
+<div id="info" class="noprint">
+<div class="tiles">
+<div class="tile glass"><span class="n">1</span><h3>Upload</h3><p>Word, PDF, slides, sheets or images. Drag a file in or pick one.</p></div>
+<div class="tile glass"><span class="n">2</span><h3>Fix it</h3><p>Edit Word and text files in the browser. PDFs and slides print as sent.</p></div>
+<div class="tile glass"><span class="n">3</span><h3>Pay and print</h3><p>Pay with UPI, card or net banking, then print straight away.</p></div></div>
+<div class="price glass"><span>Printing</span><strong id="rateTxt">…</strong><span>Online editing</span><strong id="feeTxt">…</strong></div>
+<div class="faq glass">
+<details><summary>Can I edit a PDF?</summary><p>Not in the browser. PDFs, slides, spreadsheets and images are printed exactly as you send them. Word and text files can be edited.</p></details>
+<details><summary>Is my payment safe?</summary><p>Payments run on Razorpay. This site never sees your card number or UPI PIN.</p></details>
+<details><summary>What happens to my file?</summary><p>If you don’t pay, your file is deleted within two days. Paid orders are kept by the shop for its records.</p></details></div>
+</div>
+<p class="foot noprint"><span id="shopFoot">Print Desk</span> · Payments by Razorpay</p>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="app.js"></script></body></html>
