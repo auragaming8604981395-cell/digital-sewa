@@ -1,20 +1,17 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# DIGITAL SEWA: Online Document Printing
 
-# Run and deploy your AI Studio app
+Customers upload PDF/JPG/PNG, pick print options and get an Order ID. They pay **cash at the counter** on pickup. Orders are saved in SQLite, files on disk, and managed from a hidden admin dashboard.
 
-This contains everything you need to run your app locally.
+## Run locally
+```bash
+npm install
+npm run setup     # creates .env with random SESSION_SECRET + ADMIN_PASSWORD
+npm run dev       # http://localhost:3000
+```
+Admin portal: `http://localhost:3000/admin` (no link is shown to customers).
 
-View your app in AI Studio: https://ai.studio/apps/e3b3a84b-614f-4b2f-8247-5ae6897f8d92
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Deploy on Render
+Use `render.yaml` or create a Web Service manually: build `npm install && npm run build`, start `npm start`.
+Attach a **persistent disk** at `/var/data` (paid plan) and set env vars from `.env.example`:
+`NODE_ENV=production`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `DATA_DIR=/var/data/data`, `UPLOADS_DIR=/var/data/uploads`.
+Without a disk, orders and files are lost on every restart.
